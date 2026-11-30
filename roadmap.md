@@ -15,3 +15,9 @@
 # Conta de anúncios
 
 - [ ] Conectar a conta de anúncios (aguarda autorização do usuário; tentativa anterior interrompida).
+
+# Google Search Console
+
+- [x] Verificar a conexão vinculada e o sitemap publicado em hub.mrflow.com.br.
+- [ ] Publicar a confirmação de propriedade mediante aprovação do usuário.
+- [ ] Verificar o site no Google, adicionar a propriedade e enviar o sitemap.
