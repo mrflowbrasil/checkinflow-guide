@@ -19,5 +19,6 @@
 # Google Search Console
 
 - [x] Verificar a conexão vinculada e o sitemap publicado em hub.mrflow.com.br.
-- [ ] Publicar a confirmação de propriedade mediante aprovação do usuário.
+- [x] Publicar a confirmação de propriedade mediante aprovação do usuário.
+- [ ] Trocar a conta Google vinculada pela conta correta (aguarda escolha do usuário).
 - [ ] Verificar o site no Google, adicionar a propriedade e enviar o sitemap.
