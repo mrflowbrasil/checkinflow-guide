@@ -20,5 +20,5 @@
 
 - [x] Verificar a conexão vinculada e o sitemap publicado em hub.mrflow.com.br.
 - [x] Publicar a confirmação de propriedade mediante aprovação do usuário.
-- [ ] Trocar a conta Google vinculada pela conta correta (aguarda escolha do usuário).
+- [ ] Vincular Vitor's Google Search Console (nova conexão criada; seletor voltou a escolher a antiga, que foi desvinculada).
 - [ ] Verificar o site no Google, adicionar a propriedade e enviar o sitemap.
