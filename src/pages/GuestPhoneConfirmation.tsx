@@ -122,7 +122,7 @@ export default function GuestPhoneConfirmation({ host = false }: { host?: boolea
             </div> : <div className="space-y-5">
               <p className="text-sm font-semibold uppercase">Aviso importante</p>
               <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">Confirme seu celular para sua hospedagem</h1>
-              <p className="text-base leading-relaxed">O número de celular pode não ser compartilhado pela Booking.com com a hospedagem. Para receber as informações da sua chegada, confirme seu contato abaixo.</p>
+              <p className="text-base leading-relaxed">O número de celular não é compartilhado pela Booking.com com a hospedagem. Para receber as informações da sua chegada, confirme seu contato abaixo.</p>
               <p className="text-sm leading-relaxed">Sua reserva continua válida. Esta confirmação é apenas para facilitar nossa comunicação.</p>
             </div>}
             <form onSubmit={submit} className="mt-8 space-y-5" noValidate>
