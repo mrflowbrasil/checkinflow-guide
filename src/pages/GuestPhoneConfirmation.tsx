@@ -45,9 +45,9 @@ export default function GuestPhoneConfirmation({ host = false }: { host?: boolea
         if (error) throw error;
         return data;
       }, async previous => {
-        const { data, error } = await supabase.from("tenant_slug_history").select("tenant_id").eq("slug", previous).maybeSingle();
+        const { data: tenantId, error } = await supabase.rpc("resolve_tenant_slug", { _slug: previous });
         if (error) throw error;
-        return data?.tenant_id ?? null;
+        return tenantId;
       });
     },
   });

@@ -52,9 +52,9 @@ Deno.serve(async (req) => {
       if (error) throw error;
       return data;
     }, async previous => {
-      const { data, error } = await client.from("tenant_slug_history").select("tenant_id").eq("slug", previous).maybeSingle();
+      const { data: tenantId, error } = await client.rpc("resolve_tenant_slug", { _slug: previous });
       if (error) throw error;
-      return data?.tenant_id ?? null;
+      return tenantId;
     });
     if (!tenant) return json({ error: "Hospedagem não encontrada." }, 404);
     // Privileged access is limited to Stays/Hostaway credentials for the resolved active workspace.

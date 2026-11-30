@@ -1381,6 +1381,8 @@ export type Database = {
           read_ct: number
         }[]
       }
+      resolve_property_slug: { Args: { _slug: string }; Returns: string }
+      resolve_tenant_slug: { Args: { _slug: string }; Returns: string }
       rotate_property_slug: { Args: { _property_id: string }; Returns: string }
       set_tenant_slug: { Args: { _slug: string }; Returns: string }
       tenant_has_feature: {

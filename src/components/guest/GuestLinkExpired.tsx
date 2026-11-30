@@ -16,14 +16,16 @@ export function GuestLinkExpired({ slug, onRetry }: { slug: string; onRetry: () 
         .maybeSingle();
       if (current) return { properties: current, reason: (current as any).public_disabled_reason } as any;
 
-      // Fallback: slug history (rotated links)
-      const { data: history } = await supabase
-        .from("property_slug_history")
-        .select("property_id, properties(name, booking_url, public_disabled_reason, tenants(name, primary_color, template, support_whatsapp, logo_url, show_logo, plan_code))")
-        .eq("slug", slug)
+      // Fallback: resolve only the exact old slug without exposing the full history.
+      const { data: propertyId } = await supabase.rpc("resolve_property_slug", { _slug: slug });
+      if (!propertyId) return null;
+      const { data: previous } = await supabase
+        .from("properties")
+        .select("name, booking_url, public_disabled_reason, tenants(name, primary_color, template, support_whatsapp, logo_url, show_logo, plan_code)")
+        .eq("id", propertyId)
         .maybeSingle();
-      return history
-        ? { properties: (history as any).properties, reason: (history as any).properties?.public_disabled_reason }
+      return previous
+        ? { properties: previous, reason: (previous as any).public_disabled_reason }
         : null;
     },
   });

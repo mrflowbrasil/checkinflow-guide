@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796044302573,
+      "tag": "0000_protect_slug_history_lookup",
+      "breakpoints": true
+    }
+  ]
+}

@@ -67,16 +67,12 @@ export default function GuestGuide() {
       // Fallback: resolve rotated/old slugs via history so shared links
       // (e.g. the demo guide promoted on the site) never show "link expirou"
       // while the property still exists and is active.
-      const { data: history } = await supabase
-        .from("property_slug_history")
-        .select("property_id")
-        .eq("slug", slug)
-        .maybeSingle();
-      if (history?.property_id) {
+      const { data: propertyId } = await supabase.rpc("resolve_property_slug", { _slug: slug });
+      if (propertyId) {
         const { data: current } = await supabase
           .from("properties")
           .select(propertySelect)
-          .eq("id", history.property_id)
+          .eq("id", propertyId)
           .eq("status", "active")
           .maybeSingle();
         if (current) return current as any;
